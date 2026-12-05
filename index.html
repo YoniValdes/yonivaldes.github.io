@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jhonny Valdes — 3D Artist</title>
+  <meta name="description" content="Portfolio of a 3D artist: architectural visualization, game environments, interiors and product renders." />
+  <meta property="og:title" content="Jhonny Valdes — 3D Artist" />
+  <meta property="og:description" content="Architectural visualization, game environments and product renders." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="home">
+  <!-- Preloader -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__inner">
+      <span class="preloader__name" data-site="name"></span>
+      <div class="preloader__bar"><span id="preloader-progress"></span></div>
+    </div>
+  </div>
+
+  <!-- Custom cursor -->
+  <div class="cursor" aria-hidden="true"><span class="cursor__label">View</span></div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo"><span class="logo__mark"></span><span data-site="name"></span></a>
+      <nav class="nav" id="nav">
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="hero__slides" id="hero-slides"></div>
+      <div class="hero__shade"></div>
+      <div class="container hero__content">
+        <p class="eyebrow hero__eyebrow"><span data-site="role"></span> — <span data-site="location"></span></p>
+        <h1 class="hero__title" id="hero-title"></h1>
+        <p class="hero__subtitle" data-site="heroSubtitle"></p>
+        <div class="hero__actions">
+          <a href="#work" class="btn btn--primary">Explore work</a>
+          <a href="#contact" class="btn btn--ghost">Get in touch</a>
+        </div>
+      </div>
+      <div class="container hero__footer">
+        <a class="hero__caption" id="hero-caption" href="#"></a>
+        <div class="hero__dots" id="hero-dots"></div>
+      </div>
+      <a href="#work" class="scroll-hint" aria-label="Scroll down"><span></span></a>
+    </section>
+
+    <!-- Software marquee -->
+    <div class="marquee" aria-label="Software">
+      <div class="marquee__track" id="marquee"></div>
+    </div>
+
+    <!-- Work -->
+    <section class="section" id="work">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <p class="eyebrow reveal">Selected work</p>
+            <h2 class="section__title reveal">Projects</h2>
+          </div>
+          <div class="filters reveal" id="filters" role="tablist"></div>
+        </div>
+        <div class="grid" id="grid"></div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="section about" id="about">
+      <div class="container about__inner">
+        <div class="about__media reveal">
+          <img id="about-portrait" alt="Portrait" loading="lazy" />
+        </div>
+        <div class="about__text">
+          <p class="eyebrow reveal">About me</p>
+          <h2 class="section__title reveal">Light, material<br />&amp; detail.</h2>
+          <div id="about-copy"></div>
+          <div class="stats" id="stats"></div>
+          <div class="about__lists">
+            <div class="reveal">
+              <h3 class="list-title">Services</h3>
+              <ul class="tag-list" id="services"></ul>
+            </div>
+            <div class="reveal">
+              <h3 class="list-title">Software</h3>
+              <ul class="tag-list" id="software"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section contact" id="contact">
+      <div class="container">
+        <p class="eyebrow reveal">Contact</p>
+        <h2 class="contact__title reveal">Have a project<br />in mind?</h2>
+        <a class="contact__email reveal" id="contact-email" href="#"></a>
+        <ul class="social reveal" id="social"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span>© <span id="year"></span> <span data-site="name"></span>. All rights reserved.</span>
+      <a href="#top" class="to-top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="data/projects.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

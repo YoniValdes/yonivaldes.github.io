@@ -1,0 +1,10 @@
+# Notas personales (no publicar)
+Contexto.md
+
+# Sistema / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.claude/
+node_modules/

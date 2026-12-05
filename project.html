@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Project — 3D Artist</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="project">
+  <div class="cursor" aria-hidden="true"><span class="cursor__label">Zoom</span></div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo"><span class="logo__mark"></span><span data-site="name"></span></a>
+      <nav class="nav" id="nav">
+        <a href="index.html#work">Work</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="project"></main>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
+    <button class="lightbox__close" data-lb="close" aria-label="Close">✕</button>
+    <button class="lightbox__nav lightbox__nav--prev" data-lb="prev" aria-label="Previous image">←</button>
+    <figure class="lightbox__figure"><img id="lightbox-img" alt="" /></figure>
+    <button class="lightbox__nav lightbox__nav--next" data-lb="next" aria-label="Next image">→</button>
+    <span class="lightbox__counter" id="lightbox-counter"></span>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span>© <span id="year"></span> <span data-site="name"></span>. All rights reserved.</span>
+      <a href="index.html#work" class="to-top">← All projects</a>
+    </div>
+  </footer>
+
+  <script src="data/projects.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
