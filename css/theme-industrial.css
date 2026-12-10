@@ -1,0 +1,370 @@
+/* =====================================================================
+   THEME · INDUSTRIAL  (experimental — branch style/industrial-theme)
+   ---------------------------------------------------------------------
+   Tokens portados del design system "factory-doc" (Art Bible v1.0):
+   paleta dual HUMANO (cálido, rust/ámbar) vs MÁQUINA (frío, cyan/magenta),
+   tipografía IBM Plex (Sans / Sans Condensed / Mono), radios mínimos.
+
+   Se activa con atributos en <html>:
+     data-theme="industrial"            → aplica el tema
+     data-polo="humano|maquina|mixed"   → elige el juego de acentos
+   Sin data-theme, el sitio usa el estilo original de css/style.css.
+   Este archivo NO modifica style.css: sólo remapea sus variables y
+   sobreescribe componentes puntuales.
+   ===================================================================== */
+
+/* ---------------------------------------------------------------------
+   1. TOKENS (siempre disponibles, prefijo --fg-)
+   --------------------------------------------------------------------- */
+:root {
+  /* Eje neutro */
+  --fg-ink:        #e8e2d4;
+  --fg-ink-soft:   #b8b0a0;
+  --fg-ink-mute:   #807868;
+  --fg-ink-faint:  #4a463e;
+
+  --fg-bg:         #15130f;
+  --fg-bg-raised:  #1c1a15;
+  --fg-bg-deep:    #0d0c09;
+  --fg-bg-overlay: rgba(13, 12, 9, 0.85);
+
+  /* Polo humano · mina abandonada / búnker */
+  --fg-h-base:       #2a2520;
+  --fg-h-base-soft:  #1f1c18;
+  --fg-h-base-deep:  #14110e;
+  --fg-h-rust:       #b85c2e;
+  --fg-h-rust-soft:  #8a4422;
+  --fg-h-rust-deep:  #5c2d17;
+  --fg-h-rust-glow:  rgba(184, 92, 46, 0.18);
+  --fg-h-amber:      #d4923a;
+  --fg-h-amber-soft: #a06d28;
+  --fg-h-bone:       #c9b896;
+  --fg-h-dust:       #7a7060;
+  --fg-h-copper:     #a87850;
+  --fg-h-iron:       #6b5d4f;
+
+  /* Polo máquina · data-center oscuro */
+  --fg-m-base:          #161a1f;
+  --fg-m-base-soft:     #11141a;
+  --fg-m-base-deep:     #0a0c10;
+  --fg-m-graphite:      #2a3038;
+  --fg-m-graphite-soft: #1d2229;
+  --fg-m-graphite-deep: #0f1318;
+  --fg-m-cyan:          #58b8c9;
+  --fg-m-cyan-soft:     #3c8a99;
+  --fg-m-cyan-deep:     #1f5560;
+  --fg-m-cyan-glow:     rgba(88, 184, 201, 0.20);
+  --fg-m-magenta:       #b85a9c;
+  --fg-m-magenta-soft:  #8a3f74;
+  --fg-m-steel:         #6f7a86;
+  --fg-m-pale:          #aab5c2;
+
+  /* Semántica */
+  --fg-success:      #6ba368;
+  --fg-success-soft: #486b46;
+  --fg-warn:         #d4923a;
+  --fg-warn-soft:    #a06d28;
+  --fg-danger:       #c84634;
+  --fg-danger-soft:  #8a2f22;
+  --fg-danger-glow:  rgba(200, 70, 52, 0.22);
+  --fg-info:         var(--fg-m-cyan);
+
+  /* Tipografía */
+  --fg-font-sans:    "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --fg-font-mono:    "IBM Plex Mono", "JetBrains Mono", "Fira Code", monospace;
+  --fg-font-display: "IBM Plex Sans Condensed", "IBM Plex Sans", sans-serif;
+
+  --fg-fs-xs: 11px;  --fg-fs-sm: 13px;  --fg-fs-md: 15px;  --fg-fs-lg: 18px;
+  --fg-fs-xl: 24px;  --fg-fs-2xl: 32px; --fg-fs-3xl: 44px; --fg-fs-4xl: 64px;
+
+  --fg-lh-tight: 1.15;
+  --fg-lh-base:  1.55;
+  --fg-lh-loose: 1.75;
+
+  --fg-track-tight: -0.01em;
+  --fg-track-wide:  0.08em;
+  --fg-track-mono:  0.04em;
+
+  /* Espaciado · escala 4 */
+  --fg-sp-1: 4px;  --fg-sp-2: 8px;  --fg-sp-3: 12px; --fg-sp-4: 16px; --fg-sp-5: 24px;
+  --fg-sp-6: 32px; --fg-sp-7: 48px; --fg-sp-8: 64px; --fg-sp-9: 96px;
+
+  /* Radios · industrial = pocos rounded */
+  --fg-r-sm: 2px;  --fg-r-md: 4px;  --fg-r-lg: 6px;  --fg-r-pill: 999px;
+
+  /* Sombras mínimas */
+  --fg-shadow-sm:    0 1px 2px rgba(0, 0, 0, 0.4);
+  --fg-shadow-md:    0 4px 12px rgba(0, 0, 0, 0.5);
+  --fg-shadow-lg:    0 8px 32px rgba(0, 0, 0, 0.6);
+  --fg-shadow-hard:  3px 3px 0 0 rgba(0, 0, 0, 0.35);
+  --fg-shadow-inset: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+
+  /* Texturas */
+  --fg-h-grain: radial-gradient(circle at 50% 50%, transparent 0%, rgba(0, 0, 0, 0.4) 100%),
+                repeating-linear-gradient(45deg, rgba(184, 92, 46, 0.02) 0 2px, transparent 2px 4px);
+  --fg-m-scan:  repeating-linear-gradient(0deg, rgba(88, 184, 201, 0.03) 0 1px, transparent 1px 3px);
+}
+
+/* ---------------------------------------------------------------------
+   2. POLOS · juegos de acento intercambiables
+   --------------------------------------------------------------------- */
+html[data-theme="industrial"],
+html[data-theme="industrial"][data-polo="mixed"] {
+  --fg-accent:        var(--fg-h-rust);
+  --fg-accent-soft:   var(--fg-h-rust-soft);
+  --fg-accent-glow:   var(--fg-h-rust-glow);
+  --fg-accent-2:      var(--fg-m-cyan);
+  --fg-surface:       var(--fg-bg-raised);
+  --fg-surface-deep:  var(--fg-bg-deep);
+  --fg-border:        var(--fg-ink-faint);
+  --fg-border-strong: var(--fg-ink-mute);
+  --fg-text-strong:   var(--fg-ink);
+  --fg-texture:       none;
+}
+html[data-theme="industrial"][data-polo="humano"] {
+  --fg-accent:        var(--fg-h-rust);
+  --fg-accent-soft:   var(--fg-h-rust-soft);
+  --fg-accent-glow:   var(--fg-h-rust-glow);
+  --fg-accent-2:      var(--fg-h-amber);
+  --fg-surface:       var(--fg-h-base-soft);
+  --fg-surface-deep:  var(--fg-h-base-deep);
+  --fg-border:        rgba(184, 92, 46, 0.18);
+  --fg-border-strong: rgba(184, 92, 46, 0.40);
+  --fg-text-strong:   var(--fg-h-bone);
+  --fg-texture:       var(--fg-h-grain);
+}
+html[data-theme="industrial"][data-polo="maquina"] {
+  --fg-accent:        var(--fg-m-cyan);
+  --fg-accent-soft:   var(--fg-m-cyan-soft);
+  --fg-accent-glow:   var(--fg-m-cyan-glow);
+  --fg-accent-2:      var(--fg-m-magenta);
+  --fg-surface:       var(--fg-m-base);
+  --fg-surface-deep:  var(--fg-m-base-deep);
+  --fg-border:        rgba(88, 184, 201, 0.18);
+  --fg-border-strong: rgba(88, 184, 201, 0.40);
+  --fg-text-strong:   var(--fg-m-pale);
+  --fg-texture:       var(--fg-m-scan);
+}
+
+/* ---------------------------------------------------------------------
+   3. PUENTE · remapea las variables de style.css a los tokens
+   --------------------------------------------------------------------- */
+html[data-theme="industrial"] {
+  --bg:       var(--fg-bg);
+  --bg-2:     var(--fg-surface);
+  --bg-3:     var(--fg-surface-deep);
+  --line:     var(--fg-border);
+  --text:     var(--fg-ink);
+  --muted:    var(--fg-ink-mute);
+  --accent:   var(--fg-accent);
+  --accent-2: var(--fg-accent-2);
+  --radius:   var(--fg-r-md);
+  --font-display: var(--fg-font-display);
+  --font-body:    var(--fg-font-sans);
+  --font-mono:    var(--fg-font-mono);
+}
+
+/* ---------------------------------------------------------------------
+   4. OVERRIDES DE COMPONENTES
+   --------------------------------------------------------------------- */
+[data-theme="industrial"] body { text-rendering: optimizeLegibility; }
+[data-theme="industrial"] ::selection { background: var(--fg-accent); color: var(--fg-bg); }
+[data-theme="industrial"] h1,
+[data-theme="industrial"] h2,
+[data-theme="industrial"] h3 { color: var(--fg-text-strong); letter-spacing: -0.02em; }
+
+/* Eyebrow → etiqueta mono industrial */
+[data-theme="industrial"] .eyebrow {
+  font-family: var(--fg-font-mono);
+  font-size: var(--fg-fs-xs);
+  letter-spacing: var(--fg-track-wide);
+  font-weight: 500;
+}
+[data-theme="industrial"] .eyebrow::before { width: 8px; height: 8px; }
+
+/* Botones → rectangulares, mono, mayúsculas */
+[data-theme="industrial"] .btn {
+  border-radius: var(--fg-r-sm);
+  font-family: var(--fg-font-mono);
+  font-size: var(--fg-fs-xs);
+  letter-spacing: var(--fg-track-wide);
+  text-transform: uppercase;
+  padding: 1.1em 1.8em;
+}
+[data-theme="industrial"] .btn--primary { background: var(--fg-accent); color: var(--fg-bg); border: 1px solid var(--fg-accent); }
+[data-theme="industrial"] .btn--primary::before { background: var(--fg-ink); }
+[data-theme="industrial"] .btn--ghost { border: 1px solid var(--fg-accent-soft); color: var(--fg-accent); }
+[data-theme="industrial"] .btn--ghost::before { background: var(--fg-accent-glow); }
+[data-theme="industrial"] .btn--ghost:hover { color: var(--fg-ink); border-color: var(--fg-accent); }
+
+/* Preloader */
+[data-theme="industrial"] .preloader__name { font-family: var(--fg-font-mono); font-weight: 500; letter-spacing: var(--fg-track-wide); text-transform: uppercase; font-size: var(--fg-fs-lg); }
+
+/* Cursor */
+@media (pointer: fine) {
+  [data-theme="industrial"] .cursor { border-radius: var(--fg-r-sm); border-color: var(--fg-ink-mute); }
+  [data-theme="industrial"] .cursor-dot { border-radius: 0; }
+  [data-theme="industrial"] .cursor__label { font-family: var(--fg-font-mono); color: var(--fg-bg); }
+}
+
+/* Header */
+[data-theme="industrial"] .header.is-scrolled { background: rgba(21, 19, 15, 0.82); }
+[data-theme="industrial"] .logo { font-family: var(--fg-font-mono); font-weight: 600; font-size: var(--fg-fs-sm); letter-spacing: var(--fg-track-wide); text-transform: uppercase; }
+[data-theme="industrial"] .logo__mark { width: 14px; height: 14px; border-radius: 0; background: var(--fg-accent-glow); }
+[data-theme="industrial"] .nav a { font-family: var(--fg-font-mono); font-size: var(--fg-fs-xs); letter-spacing: var(--fg-track-wide); text-transform: uppercase; }
+@media (max-width: 760px) {
+  [data-theme="industrial"] .nav a { font-family: var(--fg-font-display); font-size: 2.6rem; letter-spacing: -0.02em; }
+}
+
+/* Hero */
+[data-theme="industrial"] .hero__shade {
+  background:
+    linear-gradient(180deg, rgba(21, 19, 15, 0.7) 0%, rgba(21, 19, 15, 0.15) 30%),
+    linear-gradient(0deg, rgba(21, 19, 15, 1) 0%, rgba(21, 19, 15, 0.55) 35%, rgba(21, 19, 15, 0) 70%),
+    radial-gradient(ellipse at 20% 80%, var(--fg-accent-glow), transparent 55%),
+    var(--fg-texture);
+}
+[data-theme="industrial"] .hero__title { text-transform: uppercase; line-height: 0.95; }
+[data-theme="industrial"] .hero__subtitle { color: var(--fg-ink-soft); }
+[data-theme="industrial"] .scroll-hint { border-radius: var(--fg-r-sm); }
+
+/* Marquee */
+[data-theme="industrial"] .marquee { background: var(--fg-bg-deep); background-image: var(--fg-texture); }
+[data-theme="industrial"] .marquee__item { text-transform: uppercase; }
+[data-theme="industrial"] .marquee__item::after { content: "■"; font-size: 0.35em; }
+
+/* Filtros → chips */
+[data-theme="industrial"] .filter {
+  border-radius: 0;
+  font-family: var(--fg-font-mono);
+  font-size: var(--fg-fs-xs);
+  letter-spacing: var(--fg-track-wide);
+  text-transform: uppercase;
+  background: var(--fg-bg-raised);
+  color: var(--fg-ink);
+  padding: 0.6em 1em;
+}
+[data-theme="industrial"] .filter:hover { border-color: var(--fg-border-strong); }
+[data-theme="industrial"] .filter.is-active { background: var(--fg-ink); color: var(--fg-bg); border-color: var(--fg-ink); }
+
+/* Cards del grid */
+[data-theme="industrial"] .card { border: 1px solid var(--fg-border); box-shadow: var(--fg-shadow-hard); transition: border-color 0.3s, box-shadow 0.3s; }
+[data-theme="industrial"] .card:hover { border-color: var(--fg-accent); box-shadow: 4px 4px 0 0 rgba(0, 0, 0, 0.5); }
+[data-theme="industrial"] .card__cat {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: var(--fg-font-mono); font-size: 10px; letter-spacing: var(--fg-track-wide);
+}
+[data-theme="industrial"] .card__cat::before { content: ""; width: 8px; height: 8px; background: currentColor; }
+
+/* About */
+[data-theme="industrial"] .about { background-color: var(--fg-surface); background-image: var(--fg-texture); }
+[data-theme="industrial"] #about-copy p { color: var(--fg-ink-soft); }
+[data-theme="industrial"] .stat__value { background: linear-gradient(120deg, var(--fg-ink), var(--fg-accent)); -webkit-background-clip: text; background-clip: text; }
+[data-theme="industrial"] .stat__label,
+[data-theme="industrial"] .list-title { font-family: var(--fg-font-mono); font-size: var(--fg-fs-xs); letter-spacing: var(--fg-track-wide); text-transform: uppercase; }
+[data-theme="industrial"] .tag-list li,
+[data-theme="industrial"] .tag {
+  border-radius: 0;
+  font-family: var(--fg-font-mono);
+  font-size: var(--fg-fs-xs);
+  letter-spacing: var(--fg-track-mono);
+  background: var(--fg-bg-deep);
+}
+
+/* Contact */
+[data-theme="industrial"] .contact { background-image: var(--fg-texture); }
+[data-theme="industrial"] .contact::before { background: radial-gradient(circle, color-mix(in srgb, var(--fg-accent-2) 18%, transparent), transparent 60%); }
+[data-theme="industrial"] .contact__title { text-transform: uppercase; line-height: 0.95; }
+[data-theme="industrial"] .contact__email { font-family: var(--fg-font-mono); font-weight: 500; letter-spacing: -0.01em; }
+[data-theme="industrial"] .social a {
+  border-radius: 0;
+  font-family: var(--fg-font-mono);
+  font-size: var(--fg-fs-xs);
+  letter-spacing: var(--fg-track-wide);
+  text-transform: uppercase;
+}
+[data-theme="industrial"] .social a:hover { background: var(--fg-ink); color: var(--fg-bg); border-color: var(--fg-ink); }
+
+/* Footer */
+[data-theme="industrial"] .footer { font-family: var(--fg-font-mono); font-size: var(--fg-fs-xs); letter-spacing: var(--fg-track-mono); }
+
+/* Página de proyecto */
+[data-theme="industrial"] .p-hero::after { background: linear-gradient(0deg, var(--fg-bg) 0%, rgba(21, 19, 15, 0.4) 45%, rgba(21, 19, 15, 0.35) 100%); }
+[data-theme="industrial"] .p-title { text-transform: uppercase; line-height: 0.95; }
+[data-theme="industrial"] .back { font-family: var(--fg-font-mono); font-size: var(--fg-fs-xs); letter-spacing: var(--fg-track-wide); text-transform: uppercase; }
+[data-theme="industrial"] .p-meta dt { font-family: var(--fg-font-mono); font-size: var(--fg-fs-xs); letter-spacing: var(--fg-track-wide); }
+[data-theme="industrial"] .p-desc p { color: var(--fg-ink-soft); }
+[data-theme="industrial"] .p-gallery figure { border: 1px solid var(--fg-border); }
+[data-theme="industrial"] .p-nav small { font-family: var(--fg-font-mono); font-size: 10px; letter-spacing: var(--fg-track-wide); }
+
+/* Lightbox */
+[data-theme="industrial"] .lightbox { background: var(--fg-bg-overlay); }
+[data-theme="industrial"] .lightbox__close,
+[data-theme="industrial"] .lightbox__nav { border-radius: var(--fg-r-sm); }
+[data-theme="industrial"] .lightbox__close:hover,
+[data-theme="industrial"] .lightbox__nav:hover { background: var(--fg-ink); color: var(--fg-bg); }
+[data-theme="industrial"] .lightbox__counter { font-family: var(--fg-font-mono); }
+
+/* ---------------------------------------------------------------------
+   5. COMPONENTES EXTRA (del design system; listos para usar en el HTML)
+   --------------------------------------------------------------------- */
+/* Badge de estado: <span class="fg-badge fg-badge--success">Done</span> */
+.fg-badge {
+  display: inline-block; padding: 2px 8px;
+  font-family: var(--fg-font-mono); font-size: 10px; letter-spacing: var(--fg-track-wide); text-transform: uppercase;
+  border: 1px solid;
+}
+.fg-badge--success { color: var(--fg-success); border-color: var(--fg-success-soft); background: rgba(107, 163, 104, 0.1); }
+.fg-badge--warn    { color: var(--fg-warn);    border-color: var(--fg-warn-soft);    background: rgba(212, 146, 58, 0.1); }
+.fg-badge--danger  { color: var(--fg-danger);  border-color: var(--fg-danger-soft);  background: rgba(200, 70, 52, 0.1); }
+.fg-badge--info    { color: var(--fg-m-cyan);  border-color: var(--fg-m-cyan-soft);  background: var(--fg-m-cyan-glow); }
+.fg-badge--accent  { color: var(--fg-accent, var(--fg-h-rust)); border-color: var(--fg-accent-soft, var(--fg-h-rust-soft)); background: var(--fg-accent-glow, var(--fg-h-rust-glow)); }
+
+/* Designación tipo código: <span class="fg-designation">0x3D-0142</span> */
+.fg-designation {
+  font-family: var(--fg-font-mono); font-size: var(--fg-fs-xs); letter-spacing: var(--fg-track-mono);
+  color: var(--fg-ink-mute); text-transform: uppercase;
+}
+
+/* Rama / categoría con cuadrito de color: <span class="fg-branch" style="--c: var(--fg-m-cyan)">Archviz</span> */
+.fg-branch {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-family: var(--fg-font-mono); font-size: 10px; letter-spacing: var(--fg-track-wide); text-transform: uppercase;
+  color: var(--fg-ink-soft);
+}
+.fg-branch::before { content: ""; width: 8px; height: 8px; background: var(--c, var(--fg-ink-mute)); }
+
+/* Panel con textura: <div class="fg-panel fg-panel--maquina">…</div> */
+.fg-panel { padding: var(--fg-sp-5); background: var(--fg-bg-raised); border: 1px solid var(--fg-ink-faint); }
+.fg-panel--humano  { background: var(--fg-h-base); background-image: var(--fg-h-grain); border-color: rgba(184, 92, 46, 0.18); color: var(--fg-h-bone); }
+.fg-panel--maquina { position: relative; background: var(--fg-m-base); border-color: rgba(88, 184, 201, 0.18); color: var(--fg-m-pale); }
+.fg-panel--maquina::before { content: ""; position: absolute; inset: 0; background: var(--fg-m-scan); pointer-events: none; }
+.fg-panel--maquina > * { position: relative; }
+
+/* Regla do / don't: <div class="fg-rule fg-rule--do">…</div> */
+.fg-rule { padding: var(--fg-sp-4); border-left: 3px solid var(--fg-h-rust); background: var(--fg-bg-raised); }
+.fg-rule--do   { border-left-color: var(--fg-success); }
+.fg-rule--dont { border-left-color: var(--fg-danger); }
+
+/* ---------------------------------------------------------------------
+   6. SELECTOR DE TEMA (sólo para pruebas — ver js/theme-switcher.js)
+   --------------------------------------------------------------------- */
+.theme-switcher {
+  position: fixed; right: 16px; top: 88px; z-index: 1100;
+  display: grid; gap: 8px; padding: 10px 12px;
+  background: rgba(13, 12, 9, 0.92); border: 1px solid #4a463e; color: #e8e2d4;
+  font: 500 10px/1.2 "IBM Plex Mono", ui-monospace, monospace; letter-spacing: 0.08em; text-transform: uppercase;
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+}
+.theme-switcher[data-collapsed="true"] .theme-switcher__body { display: none; }
+.theme-switcher__head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.theme-switcher__toggle { color: #807868; padding: 2px 4px; }
+.theme-switcher__toggle:hover { color: #e8e2d4; }
+.theme-switcher__body { display: grid; gap: 8px; }
+.theme-switcher__row { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.theme-switcher__label { color: #807868; min-width: 52px; }
+.theme-switcher button[data-value] { padding: 4px 8px; border: 1px solid #4a463e; background: #1c1a15; color: #e8e2d4; cursor: pointer; }
+.theme-switcher button[data-value]:hover { border-color: #807868; }
+.theme-switcher button[aria-pressed="true"] { background: #e8e2d4; color: #15130f; border-color: #e8e2d4; }
+.theme-switcher button[disabled] { opacity: 0.35; cursor: not-allowed; }
+@media print { .theme-switcher { display: none; } }

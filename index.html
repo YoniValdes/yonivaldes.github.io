@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="industrial" data-polo="mixed">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -11,8 +11,10 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Syne:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Condensed:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/theme-industrial.css" />
+  <script src="js/theme-switcher.js"></script>
 </head>
 <body data-page="home">
   <!-- Preloader -->
@@ -43,7 +45,7 @@
   <main>
     <!-- Hero -->
     <section class="hero" id="top">
-      <div class="hero__slides" id="hero-slides"></div>
+      <div class="hero__bg" aria-hidden="true"></div>
       <div class="hero__shade"></div>
       <div class="container hero__content">
         <p class="eyebrow hero__eyebrow"><span data-site="role"></span> — <span data-site="location"></span></p>
@@ -53,10 +55,6 @@
           <a href="#work" class="btn btn--primary">Explore work</a>
           <a href="#contact" class="btn btn--ghost">Get in touch</a>
         </div>
-      </div>
-      <div class="container hero__footer">
-        <a class="hero__caption" id="hero-caption" href="#"></a>
-        <div class="hero__dots" id="hero-dots"></div>
       </div>
       <a href="#work" class="scroll-hint" aria-label="Scroll down"><span></span></a>
     </section>
@@ -125,5 +123,7 @@
 
   <script src="data/projects.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/pixel-reveal.js"></script>
+  <script type="module" src="js/hero-mesh.js"></script>
 </body>
 </html>

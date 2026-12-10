@@ -50,14 +50,12 @@
       try { sessionStorage.setItem("preloaded", "1"); } catch (_) {}
       setTimeout(done, 350);
     };
-    // Wait for the first hero image (or 3s max) so the reveal looks clean.
-    const first = PROJECTS.find((p) => p.featured) || PROJECTS[0];
+    // Wait for the hero portrait (or 3s max) so the reveal looks clean.
     const minTime = new Promise((r) => setTimeout(r, 1100));
     const imgReady = new Promise((r) => {
-      if (!first) return r();
       const img = new Image();
       img.onload = img.onerror = r;
-      img.src = cover(first);
+      img.src = "assets/images/hero-portrait.jpg";
       setTimeout(r, 3000);
     });
     Promise.all([minTime, imgReady]).then(finish);
@@ -210,58 +208,10 @@
   }
 
   function hero() {
-    const heroEl = $(".hero");
-    const featured = PROJECTS.filter((p) => p.featured);
-    const list = featured.length ? featured : PROJECTS.slice(0, 4);
-    if (!list.length) return;
-
-    $("#hero-slides").innerHTML = list
-      .map((p) => `<div class="slide" style="background-image:url('${esc(cover(p))}')" role="img" aria-label="${esc(p.title)}"></div>`).join("");
-    $("#hero-dots").innerHTML = list
-      .map((p, i) => `<button class="dot" aria-label="Show ${esc(p.title)}" data-i="${i}"><span></span></button>`).join("");
-
-    const slides = $$(".slide");
-    const dots = $$(".dot");
-    const caption = $("#hero-caption");
-    const dur = parseInt(getComputedStyle(document.documentElement).getPropertyValue("--hero-dur")) || 6500;
-    let current = -1, timer;
-
-    // Preload remaining slide images in the background
-    list.slice(1).forEach((p) => { const i = new Image(); i.src = cover(p); });
-
-    const go = (n) => {
-      const next = (n + list.length) % list.length;
-      if (next === current) return;
-      slides[current]?.classList.remove("is-active");
-      dots[current]?.classList.remove("is-active");
-      current = next;
-      slides[current].classList.add("is-active");
-      // restart the progress animation
-      const d = dots[current]; d.classList.remove("is-active"); void d.offsetWidth; d.classList.add("is-active");
-      const p = list[current];
-      caption.href = projectUrl(p);
-      caption.innerHTML = `<span class="swap">${esc(p.category)} · ${esc(p.year)}</span><strong class="swap">${esc(p.title)} →</strong>`;
-      clearTimeout(timer);
-      if (!reduceMotion) timer = setTimeout(() => go(current + 1), dur);
-    };
-    dots.forEach((d) => d.addEventListener("click", () => go(+d.dataset.i)));
-    go(0);
-
-    // Pause when the hero is off-screen or the tab is hidden
-    const pause = () => { clearTimeout(timer); heroEl.classList.add("is-paused"); };
-    const resume = () => {
-      if (!heroEl.classList.contains("is-paused")) return;
-      heroEl.classList.remove("is-paused");
-      timer = setTimeout(() => go(current + 1), dur / 2);
-    };
-    document.addEventListener("visibilitychange", () => (document.hidden ? pause() : resume()));
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver(([e]) => (e.isIntersecting ? resume() : pause())).observe(heroEl);
-    }
-
     // Subtle parallax on the hero content
     if (!reduceMotion) {
       const content = $(".hero__content");
+      if (!content) return;
       addEventListener("scroll", () => {
         const y = scrollY;
         if (y > innerHeight) return;

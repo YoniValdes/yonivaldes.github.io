@@ -16,7 +16,6 @@
   --font-display: "Syne", system-ui, sans-serif;
   --font-body: "Inter", system-ui, sans-serif;
   --gutter: clamp(16px, 4vw, 56px);
-  --hero-dur: 6500ms;
 }
 
 *,
@@ -155,12 +154,29 @@ body.skip-preloader .preloader { display: none; }
 
 /* ---------- Hero ---------- */
 .hero { position: relative; height: 100vh; height: 100svh; min-height: 620px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; }
-.hero__slides { position: absolute; inset: 0; background: var(--bg-2); }
-.slide {
-  position: absolute; inset: 0; background-size: cover; background-position: center;
-  opacity: 0; transform: scale(1.12); transition: opacity 1.6s ease, transform 0s 1.6s;
+/* Portrait in half-light: framed in the right third, fading out to the left behind the title. */
+.hero__bg { position: absolute; inset: 0; overflow: hidden; background: var(--bg); }
+/* The photo is as tall as the hero, held a little off the right edge so the figure breathes;
+   both sides fade out so the photo's own edges never show. */
+.hero__bg::before {
+  content: ""; position: absolute; top: 0; right: 2vw; height: 100%; aspect-ratio: 1344 / 756;
+  background: url("../assets/images/hero-portrait.jpg") no-repeat center / 100% 100%;
+  opacity: 0.26; filter: grayscale(0.4) brightness(0.85);
+  -webkit-mask-image: linear-gradient(90deg, transparent 35%, #000 70%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent 35%, #000 70%, #000 94%, transparent);
 }
-.slide.is-active { opacity: 1; transform: scale(1); transition: opacity 1.6s ease, transform calc(var(--hero-dur) + 2000ms) linear; }
+/* Point cloud + wireframe behind the title (js/hero-mesh.js); fades out towards the portrait. */
+.hero__mesh {
+  position: absolute; top: 0; left: 0; width: 62%; height: 100%; pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, #000 55%, transparent), linear-gradient(180deg, transparent, #000 14%, #000 82%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, #000 55%, transparent), linear-gradient(180deg, transparent, #000 14%, #000 82%, transparent);
+  mask-composite: intersect;
+}
+/* Narrow screens: centre the figure behind the text. */
+@media (max-width: 760px) {
+  .hero__bg::before { right: auto; left: 50%; transform: translateX(-79%); -webkit-mask-image: none; mask-image: none; opacity: 0.2; }
+}
 .hero__shade {
   position: absolute; inset: 0; pointer-events: none;
   background:
@@ -168,8 +184,13 @@ body.skip-preloader .preloader { display: none; }
     linear-gradient(0deg, rgba(11, 11, 14, 1) 0%, rgba(11, 11, 14, 0.55) 35%, rgba(11, 11, 14, 0) 70%),
     radial-gradient(ellipse at 20% 80%, rgba(62, 224, 197, 0.12), transparent 55%);
 }
-.hero__content { position: relative; padding-bottom: 2rem; }
+.hero__content { position: relative; padding-bottom: clamp(3rem, 9vh, 6rem); }
 .hero__title { font-size: clamp(2.6rem, 6.4vw, 6.6rem); font-weight: 800; margin: 1.2rem 0 1.4rem; }
+/* Desktop: bigger title and the whole block centred, so it fills the dark area on the left. */
+@media (min-width: 761px) {
+  .hero { justify-content: center; padding-top: 4rem; }
+  .hero__title { font-size: clamp(3.4rem, 7.6vw, 8rem); margin: 1.4rem 0 1.8rem; }
+}
 .hero__title .line { display: block; overflow: hidden; padding-bottom: 0.08em; }
 .hero__title .line > span { display: block; transform: translateY(110%); transition: transform 1.2s var(--ease); }
 .hero__title .line:nth-child(2) > span { transition-delay: 0.12s; color: transparent; -webkit-text-stroke: 1.5px var(--text); }
@@ -181,20 +202,9 @@ body.is-loaded .hero__eyebrow { opacity: 1; transform: none; transition-delay: 0
 body.is-loaded .hero__subtitle { opacity: 1; transform: none; transition-delay: 0.45s; }
 body.is-loaded .hero__actions { opacity: 1; transform: none; transition-delay: 0.6s; }
 
-.hero__footer { position: relative; display: flex; justify-content: space-between; align-items: flex-end; gap: 1.5rem; padding-top: 1.5rem; padding-bottom: 2rem; border-top: 1px solid var(--line); }
-.hero__caption { display: flex; flex-direction: column; font-size: 0.85rem; color: var(--muted); }
-.hero__caption strong { font-family: var(--font-display); font-size: 1.05rem; color: var(--text); font-weight: 600; }
-.hero__caption .swap { display: inline-block; animation: fadeUp 0.8s var(--ease) both; }
-.hero__caption:hover strong { color: var(--accent); }
-.hero__dots { display: flex; gap: 0.5rem; }
-.dot { width: 48px; height: 22px; display: grid; align-items: center; }
-.dot span { display: block; height: 2px; background: rgba(255, 255, 255, 0.2); position: relative; overflow: hidden; }
-.dot span::after { content: ""; position: absolute; inset: 0; background: var(--accent); transform: scaleX(0); transform-origin: left; }
-.dot.is-active span::after { animation: fill var(--hero-dur) linear forwards; }
-.hero.is-paused .dot.is-active span::after { animation-play-state: paused; }
 .scroll-hint { position: absolute; right: var(--gutter); top: 50%; width: 22px; height: 36px; border: 1.5px solid rgba(255, 255, 255, 0.4); border-radius: 12px; }
 .scroll-hint span { position: absolute; left: 50%; top: 7px; width: 3px; height: 7px; margin-left: -1.5px; border-radius: 2px; background: var(--text); animation: scroll 1.8s ease-in-out infinite; }
-@media (max-width: 760px) { .scroll-hint { display: none; } .dot { width: 30px; } }
+@media (max-width: 760px) { .scroll-hint { display: none; } }
 
 /* ---------- Marquee ---------- */
 .marquee { border-block: 1px solid var(--line); overflow: hidden; padding: 1.4rem 0; background: var(--bg); }
@@ -338,7 +348,6 @@ body.is-loaded .hero__actions { opacity: 1; transform: none; transition-delay: 0
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 @keyframes zoomIn { from { opacity: 0; transform: scale(0.94); } to { opacity: 1; transform: none; } }
 @keyframes pop { from { opacity: 0; transform: translateY(30px) scale(0.97); } to { opacity: 1; transform: none; } }
-@keyframes fill { to { transform: scaleX(1); } }
 @keyframes scroll { 0% { opacity: 0; transform: translateY(0); } 40% { opacity: 1; } 100% { opacity: 0; transform: translateY(12px); } }
 @keyframes marquee { to { transform: translateX(-50%); } }
 @keyframes float { to { transform: translate(-10vw, 10vw) scale(1.2); } }
