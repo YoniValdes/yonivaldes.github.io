@@ -45,6 +45,8 @@ p { margin: 0; }
 ::selection { background: var(--accent); color: #000; }
 
 .container { width: 100%; max-width: 1480px; margin: 0 auto; padding: 0 var(--gutter); }
+/* Header and hero use more of large screens, so 1440p+ monitors don't get empty side columns. */
+.container--wide { max-width: 1800px; }
 
 .eyebrow {
   display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.3em 0.6em;
@@ -173,6 +175,8 @@ body.skip-preloader .preloader { display: none; }
   mask-image: linear-gradient(90deg, #000 55%, transparent), linear-gradient(180deg, transparent, #000 14%, #000 82%, transparent);
   mask-composite: intersect;
 }
+/* A desktop window turned portrait after load: hide the mesh, as on first load. */
+@media (orientation: portrait) { .hero__mesh { display: none; } }
 /* Narrow screens: centre the figure behind the text. */
 @media (max-width: 760px) {
   .hero__bg::before { right: auto; left: 50%; transform: translateX(-79%); -webkit-mask-image: none; mask-image: none; opacity: 0.2; }
@@ -189,7 +193,7 @@ body.skip-preloader .preloader { display: none; }
 /* Desktop: bigger title and the whole block centred, so it fills the dark area on the left. */
 @media (min-width: 761px) {
   .hero { justify-content: center; padding-top: 4rem; }
-  .hero__title { font-size: clamp(3.4rem, 7.6vw, 8rem); margin: 1.4rem 0 1.8rem; }
+  .hero__title { font-size: clamp(3.4rem, 7.6vw, 10rem); margin: 1.4rem 0 1.8rem; }
 }
 .hero__title .line { display: block; overflow: hidden; padding-bottom: 0.08em; }
 .hero__title .line > span { display: block; transform: translateY(110%); transition: transform 1.2s var(--ease); }

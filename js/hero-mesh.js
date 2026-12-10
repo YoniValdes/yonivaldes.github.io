@@ -4,7 +4,7 @@
    thin wireframe on top. Every few seconds the wireframe fades, the
    points scatter and regroup into the next model, and its wireframe
    draws back in. Always copper, always faint.
-   Desktop only; paused off-screen; a single still frame with reduced
+   Landscape screens from 761px only (not phones or portrait tablets); paused off-screen; a single still frame with reduced
    motion. Remove this <script> to drop the effect.
    ===================================================================== */
 const CFG = {
@@ -22,10 +22,12 @@ const CFG = {
   fitHeight: 1.75,    // model height in scene units (the view is ~1.86 tall)
   fitRadius: 0.8,     // cap on the model's horizontal reach, so wide ones don't overflow
   maxFps: 40,
+  centerX: 0.4,       // where the model sits across the canvas (0 = left edge, 0.5 = middle)
 };
 
 const hero = document.querySelector(".hero");
-const desktop = matchMedia("(min-width: 761px)").matches;
+// Phones and portrait tablets get only the portrait: there the photo already fills the background.
+const desktop = matchMedia("(min-width: 761px) and (orientation: landscape)").matches;
 if (hero && desktop) init();
 
 async function init() {
@@ -137,6 +139,11 @@ async function init() {
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
+    // shift the model off-centre, towards the left edge of the screen
+    const halfW = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z * camera.aspect;
+    rig.position.x = (CFG.centerX - 0.5) * 2 * halfW;
+    // narrow windows: shrink the model so wide ones (dome, house) still fit their area
+    rig.scale.setScalar(Math.min(1, (halfW * 0.95) / CFG.fitRadius));
   }
   resize();
   addEventListener("resize", resize);
